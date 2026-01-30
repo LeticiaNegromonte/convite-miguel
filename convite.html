@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>1 Ano do Miguel</title>
+
+<style>
+/* ===== FUNDO ANIMADO ===== */
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(
+    -45deg,
+    #FFF1C1,
+    #DFF6FF,
+    #FDE2E4,
+    #E8F8F5
+  );
+  background-size: 400% 400%;
+  animation: fundoBita 12s ease infinite;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+}
+
+@keyframes fundoBita {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== BALÕES MUNDO BITA ===== */
+.baloes {
+  position: fixed;
+  bottom: -150px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.balao {
+  position: absolute;
+  width: 40px;
+  height: 55px;
+  border-radius: 50% 50% 45% 45%;
+  animation: subirBalao 18s linear infinite;
+  opacity: 0.85;
+}
+
+.balao::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: #999;
+}
+
+/* cores Mundo Bita */
+.azul { background: #3FA9F5; }
+.laranja { background: #F15A29; }
+.verde { background: #7AC943; }
+.amarelo { background: #FFD23F; }
+.roxo { background: #A77BCA; }
+
+@keyframes subirBalao {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-120vh); }
+}
+
+/* ===== CARD ===== */
+.card {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 28px;
+  max-width: 420px;
+  margin: auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+img {
+  width: 160px;
+  border-radius: 50%;
+  border: 5px solid #F15A29;
+  margin-bottom: 10px;
+}
+
+h1 { color: #3FA9F5; margin-bottom: 0; }
+h2 { color: #F15A29; margin-top: 5px; }
+
+p { color: #555; }
+
+.info {
+  background: #F7F7F7;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+button {
+  width: 90%;
+  max-width: 300px;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  color: white;
+  cursor: pointer;
+}
+
+.presenca { background: #7AC943; }
+.nao { background: #F15A29; }
+.menu { background: #3FA9F5; }
+.mapa { background: #A77BCA; }
+.music { background: #FFD23F; color: #444; }
+
+footer {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BALÕES -->
+<div class="baloes">
+  <div class="balao azul" style="left:10%; animation-delay:0s;"></div>
+  <div class="balao laranja" style="left:25%; animation-delay:4s;"></div>
+  <div class="balao verde" style="left:40%; animation-delay:2s;"></div>
+  <div class="balao amarelo" style="left:55%; animation-delay:6s;"></div>
+  <div class="balao roxo" style="left:70%; animation-delay:3s;"></div>
+  <div class="balao azul" style="left:85%; animation-delay:5s;"></div>
+</div>
+
+<div class="card">
+
+  <!-- FOTO -->
+  <img src="miguel.jpg" alt="Miguel">
+
+  <h1>🎈 1 aninho do 🎈</h1>
+  <h2>Miguel</h2>
+
+  <p>
+    O Miguel vai completar <strong>1 aninho</strong> <br>
+    E a nossa festa vai acontecer no <strong>Mundo Bita</strong> <br>
+    Vai ser um dia cheio de alegria, música e diversão 💙💛
+  </p>
+
+  <div class="info">
+    📅 <strong>Domingo, 19 de abril de 2026</strong><br>
+    ⏰ <strong>Às 13:00</strong><br><br>
+    📍 Rua João Oliveira Salgado, 121
+  </div>
+
+  <!-- MÚSICA -->
+  <audio id="musica" src="musica.mp3"></audio>
+  <button class="music" onclick="document.getElementById('musica').play()">
+    🎵 Tocar música do Mundo Bita
+  </button>
+
+  <h3>Você vem brincar com a gente? 🎈</h3>
+
+  <button class="presenca" onclick="window.open('https://wa.me/55SEUNUMERO?text=Confirmo%20presença%20no%20aniversário%20do%20Miguel%20🎉','_blank')">
+    ✅ Vou comparecer
+  </button>
+
+  <button class="nao" onclick="window.open('https://wa.me/55SEUNUMERO?text=Não%20poderei%20comparecer%20ao%20aniversário%20do%20Miguel%20😢','_blank')">
+    ❌ Não poderei ir
+  </button>
+
+  <h3>Cardápio 🍽️</h3>
+  <p>
+     Para deixar a festa ainda mais gostosa,<br>
+    teremos um delicioso <strong>strogonoff de frango</strong> 
+  </p>
+
+  <button class="menu" onclick="window.open('https://wa.me/5511963474972?text=Gostei%20do%20cardápio%20do%20Miguel%20😋','_blank')">
+    👍 Gostei
+  </button>
+
+  <h3>Como chegar na nossa festa 🎉</h3>
+
+  <button class="mapa" onclick="window.open('https://maps.apple.com/?address=Rua+João+Oliveira+Salgado,+121','_blank')">
+    📍 Abrir no mapa
+  </button>
+
+  <footer>
+    Esperamos você para cantar, brincar e comemorar!
+  </footer>
+
+</div>
+
+</body>
+</html>
